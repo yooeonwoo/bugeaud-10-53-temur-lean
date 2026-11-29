@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "Bugeaud53.problem_10_53",
+    "Bugeaud53.problem_10_53.variants.all_bases",
+    "Bugeaud53.problem_10_53.variants.uncountable",
+    "Bugeaud53.problem_10_53.variants.temur"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
