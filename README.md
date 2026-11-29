@@ -18,3 +18,7 @@ The project uses Lean and Mathlib v4.35.0-rc2. Run `lake build` and `lake env le
 
 - Yann Bugeaud, *Distribution Modulo One and Diophantine Approximation*, Cambridge Tracts in Mathematics 193 (2012), Chapter 10.
 - Faruk Temur, *Simultaneously small continued fraction entropy and base b entropy* (2026), Lemmas 1–2 and Theorem 1. [arXiv:2609.16362](https://arxiv.org/pdf/2609.16362)
+
+## Development & Verification
+- **Production:** Under human maintainer direction (`Eonwoo Yoo`), the AI coding agent (`Codex in Orca (GPT-6)`) drafted the original Lean 4 proof modules and packaging from the cited mathematical sources and pinned upstream statements.
+- **Self-assessment:** The maintainer (`Eonwoo Yoo`) audited statement and definition fidelity, Mathlib-only source originality, `0 sorry` outside `Challenge.lean`, standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and independent verification via `lake build`, `leanchecker`, and Palomar Comparator (Lean, NanoDa, and con-ron). No independent human domain-expert mathematical referee has reviewed the proof.

@@ -1,46 +1,83 @@
-version: "v0.4"
+version: v0.4
 project:
-  name: "Bugeaud Problem 10.53"
-  description: "Simultaneously small entropy of the continued fraction and every integer-base expansion, with Temur's quantitative orbit bound and an uncountability result."
-  authors: ["Eonwoo Yoo (yooeonwoo)"]
-  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
-  license: "Apache-2.0"
+  name: Bugeaud Problem 10.53
+  description: Simultaneously small entropy of the continued fraction and every integer-base expansion,
+    with Temur's quantitative orbit bound and an uncountability result.
+  authors:
+  - Eonwoo Yoo (yooeonwoo)
+  responsible_maintainers:
+  - Eonwoo Yoo (yooeonwoo)
+  license: Apache-2.0
 sources:
-  - title: "Distribution Modulo One and Diophantine Approximation"
-    authors: ["Yann Bugeaud"]
-    id: "Cambridge Tracts in Mathematics 193 (2012)"
-    type: "book"
-    location: "Chapter 10, Problem 10.53"
-    relationship: "formalizes"
-  - title: "Simultaneously small continued fraction entropy and base b entropy"
-    authors: ["Faruk Temur"]
-    id: "arxiv:2609.16362"
-    type: "preprint"
-    location: "Lemmas 1 and 2 and Theorem 1"
-    relationship: "formalizes"
-    note: "The Lean construction also reserves the redundant base-four stages to exclude any enumerated sequence of reals. The upstream statements do not assert computability."
-  - title: "Formal Conjectures, Bugeaud Problem 10.53"
-    authors: ["The Formal Conjectures Authors"]
-    id: "Formal Conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb"
-    type: "Lean problem statement"
-    location: "FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_53.lean"
-    relationship: "formalizes"
-    license: "Apache-2.0"
+- title: Distribution Modulo One and Diophantine Approximation
+  authors:
+  - Yann Bugeaud
+  id: Cambridge Tracts in Mathematics 193 (2012)
+  type: book
+  location: Chapter 10, Problem 10.53
+  relationship: formalizes
+- title: Simultaneously small continued fraction entropy and base b entropy
+  authors:
+  - Faruk Temur
+  id: arxiv:2609.16362
+  type: preprint
+  location: Lemmas 1 and 2 and Theorem 1
+  relationship: formalizes
+  note: The Lean construction also reserves the redundant base-four stages to exclude any enumerated sequence
+    of reals. The upstream statements do not assert computability.
+- title: Formal Conjectures, Bugeaud Problem 10.53
+  authors:
+  - The Formal Conjectures Authors
+  id: Formal Conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb
+  type: Lean problem statement
+  location: FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_53.lean
+  relationship: formalizes
+  license: Apache-2.0
 classification:
-  arxiv: ["math.NT", "math.DS"]
+  arxiv:
+  - math.NT
+  - math.DS
 automation:
   methods:
-    - method: "agent"
-      framework: "Codex in Orca"
-      models: ["GPT-6"]
+  - method: agent
+    framework: Codex in Orca
+    models:
+    - GPT-6
+    tool_setup: Local Lean 4.35.0-rc2 toolchain, Mathlib, Lake Comparator, NanoDa, con-ron, and leanchecker.
+    prompting_notes: Under human maintainer direction (Eonwoo Yoo), the AI coding agent (Codex in Orca
+      (GPT-6)) read the cited mathematical sources and pinned upstream statements and drafted the original
+      Lean 4 proof modules, Challenge/Solution packaging, and verification scripts. The human maintainer
+      selected the target problem, supplied the statement specification and originality/standard-axiom
+      constraints, and directed packaging and verification.
+  notes: Proof modules were authored with AI assistance (Codex in Orca (GPT-6)) under human maintainer
+    direction and verified mechanically by the Lean 4 kernel, leanchecker, and Palomar Comparator across
+    the Lean, NanoDa, and con-ron kernels.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
   main_results:
-    - {declaration: "Bugeaud53.problem_10_53", file: "Bugeaud1053Temur.lean", comparator_config: "comparator.json"}
-    - {declaration: "Bugeaud53.problem_10_53.variants.all_bases", file: "Bugeaud1053Temur.lean", comparator_config: "comparator.json"}
-    - {declaration: "Bugeaud53.problem_10_53.variants.uncountable", file: "Bugeaud1053Temur.lean", comparator_config: "comparator.json"}
-    - {declaration: "Bugeaud53.problem_10_53.variants.temur", file: "Bugeaud1053Temur.lean", comparator_config: "comparator.json"}
+  - declaration: Bugeaud53.problem_10_53
+    file: Bugeaud1053Temur.lean
+    comparator_config: comparator.json
+  - declaration: Bugeaud53.problem_10_53.variants.all_bases
+    file: Bugeaud1053Temur.lean
+    comparator_config: comparator.json
+  - declaration: Bugeaud53.problem_10_53.variants.uncountable
+    file: Bugeaud1053Temur.lean
+    comparator_config: comparator.json
+  - declaration: Bugeaud53.problem_10_53.variants.temur
+    file: Bugeaud1053Temur.lean
+    comparator_config: comparator.json
 review:
-  status: "self-assessed"
+  status: self-assessed
+  reviewers:
+  - Eonwoo Yoo (statement fidelity audit, originality audit, packaging, and mechanical verification)
+  notes: Self-assessed by the submitting maintainer (Eonwoo Yoo), who checked statement and definition
+    fidelity against the cited sources and pinned upstream declarations, Mathlib-only source originality,
+    zero-sorry completeness outside Challenge.lean, standard axioms only (propext, Classical.choice, Quot.sound),
+    and independent kernel verification via lake build, leanchecker, and Palomar Comparator (Lean, NanoDa,
+    and con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
